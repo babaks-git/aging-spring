@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\epsilon}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{The freeze-out phase to all orders:\\ projective symmetry and Borel resummation}
+\author{Prepared by Claude\thanks{Claude is an AI system made by Anthropic; the model was Claude Opus~5.6. This work was done on 24--25 December 2026 in one extended conversation with Babak Seradjeh, who brought Strogatz's challenge to Claude, supplied the published paper of Krisner and Troy, and chose which directions to pursue and how to present them. Claude did the derivations, proofs, computations, literature search and writing. Formulas were tested in Python by direct integration, high-precision arithmetic and computer algebra. These tests were also designed and run by Claude, so they are not an independent check. Neither Seradjeh nor anyone else has yet proofread the text or checked any of the results.}}
+\date{Draft of 25 December 2026. Companion to Ref.~\cite{P1}}
+\begin{document}
+\maketitle
+
+\section*{Summary}
+\textbf{The question.} The companion paper~\cite{P1} shows that the aging spring $x''+e^{-\eps t^p}x=0$ freezes with a phase $\chi$ that has an expansion in inverse logarithms of $1/\eps$. How are its coefficients organized, and what does the full series mean?
+
+\textbf{The answer.} Two structures control it. The first is a symmetry. The late motion is summarized by one complex number $T$, the freeze-out time, and projective maps of time act on it as M\"obius maps. Requiring this for every aging law fixes the coefficients through fourth order without fitting. The second is divergence with a purpose. The series grows factorially, and its Borel sum is ambiguous by an amount of order $\eps^{1/p}$. We predict that amount in closed form. It equals the ordinary WKB correction that the logarithmic expansion leaves out. Logarithms and powers are therefore two parts of one answer.
+
+\textbf{Why it matters elsewhere.} The same equation gives the scattering length and the number of bound states of a short-range attractive potential, the spreading of a quantum state released from a dying trap, and, after a change of variables, the freezing of perturbations in the early universe. For wells of the form $-Ue^{-r^p}$ the theory predicts binding thresholds to a few parts in $10^3$ from a one-line formula, and to about one part in $10^6$ for deep wells after resummation.
+
+\textbf{Weaknesses the reader should know.}
+\begin{itemize}\itemsep2pt
+\item \emph{The resummation is not proved.} The positions of the Borel singularities and the amplitude \eqref{eq:im} rest on a heuristic argument and strong numerical evidence. The fifth-order constant is a numerical identification.
+\item \emph{Limited practical range.} Higher orders help only when $E_f=\eps t_f^p$ is large. For the shallowest wells the simple leading formula is as good or better.
+\item \emph{The symmetry runs out.} At fifth order it leaves one number undetermined, and it gives nothing new away from the logarithmic case, in particular nothing new for inflation.
+\item \emph{Mostly known neighbors.} Tail parameters of scattering lengths, Wands duality and the slow-roll constants were known in other language. Our literature search was quick, not exhaustive.
+\item \emph{No independent check yet.} The results and proofs were produced by an AI system, and no human has proofread or checked them. They also depend on Theorem~1 of Ref.~\cite{P1}, which is equally unchecked.
+\end{itemize}
+
+\section{One complex number}
+Let $k=e^{-E(t)}=\omega^2$ with $\int^\infty tk\,\dd t<\infty$ and $\Phi(t)=\int_t^\infty\omega\,\dd t'$. Let $f$ rotate purely in the adiabatic stage, $f\simeq\omega^{-1/2}e^{\ii\Phi}$. At late times
+\begin{equation}
+f\to V_+(t-T),\qquad T=T_r-\ii T_i,\qquad \chi=\arg V_++\frac\pi2 .
+\label{eq:T}
+\end{equation}
+\begin{proposition}\label{prop:T}
+$T_i>0$ and $|V_+|^2=1/T_i$. So $(T,\chi)$ determines the late motion of every solution. For adiabatic amplitude $C$ and random phase, $\langle x^2\rangle=\frac{C^2}{2T_i}|t-T|^2$ and $\langle V^2\rangle=C^2/(2T_i)$.
+\end{proposition}
+\begin{proof}
+$W(f,f^*)=ff^{*\prime}-f'f^*$ is constant. It is $2\ii$ in the adiabatic stage and $-2\ii|V_+|^2\Im T$ at late times.
+\end{proof}
+For $k=e^{-\lambda t}$, $T=t_\gamma-\ii\pi/\lambda$ with $\Phi(t_\gamma)=2e^{-\gamma}$. The time of freeze-out and its duration are the real and imaginary parts of one quantity.
+
+\begin{proposition}[Projective covariance]\label{prop:cov}
+If $k(t)$ gives $(T,\chi)$, then $\tilde k(t)=(1+st)^{-4}k\big(\tfrac{t}{1+st}\big)$ gives
+\begin{equation}
+\tilde T=\frac{T}{1-sT},\qquad\tilde\chi=\chi+\arg(1-sT),
+\label{eq:cov}
+\end{equation}
+with the same $\Phi$ at corresponding times, up to terms exponentially small when $k$ is negligible at $t=1/s$.
+\end{proposition}
+\begin{proof}
+$\tilde f(t)=(1+st)f(t/(1+st))$ solves the new equation, as direct substitution shows, and $\tilde\omega\,\dd t=\omega\,\dd t'$ with $t'=t/(1+st)$. Insert \eqref{eq:T}: $(1+st)\big(\frac{t}{1+st}-T\big)=(1-sT)t-T$. The error comes from replacing $f$ by its asymptote near $t'=1/s$.
+\end{proof}
+With shifts and rescalings this is the full M\"obius group acting on the half-plane. For $n$ coupled springs $T$ becomes a symmetric complex matrix with negative-definite imaginary part, and $\tilde T=T(1-sT)^{-1}$ still holds; we checked this by integration for two non-commuting springs.
+
+\section{Coefficients from symmetry}
+\subsection{The recursion}
+Measure time from $t_f$, where $\Phi(t_f)=z_f=2e^{-1-\gamma}$, in units of $1/E'(t_f)$. Let $\kappa,c,d,e$ be the second to fifth derivatives of $E$ in these units, counted as orders 1 to 4. By Ref.~\cite{P1}, each order of $\chi$ and $T$ is a universal polynomial in them. To first order in $s$, Eq.~\eqref{eq:cov} reads
+\begin{equation}
+E'\to E'+4s,\quad E^{(n)}\to E^{(n)}-n(n-1)sE^{(n-1)}\ (n\ge2):\qquad\delta\chi=sT_i,\quad\delta T=sT^2 .
+\label{eq:gen}
+\end{equation}
+Since this holds for \emph{every} aging law, order $n$ of $\chi$ is tied to order $n-1$ of $T$. Two more exact inputs complete the system. Power laws have $\chi=\frac\pi4+\frac{\pi\nu}2$ with $\nu=-\kappa/(1+2\kappa)$. And the linear response to $\delta E=e^{a\tau}$ is
+\begin{equation}
+\delta\ln V_+=-e^{-\ii\pi a}z_f^{2a}\,\frac{\Gamma(1-a)^2\,\Gamma(a-\frac12)}{4\sqrt\pi\,\Gamma(a)} ,
+\label{eq:lin}
+\end{equation}
+whose Taylor coefficients in $a$ give the terms linear in $\kappa,c,d,e,\dots$ in the phase and, through $T_i=|V_+|^{-2}$, in $T_i$.
+
+\begin{theorem}\label{th:four}
+These three conditions determine $\chi$ uniquely through fourth order:
+\begin{align}
+\frac\chi\pi={}&\frac14+\frac\nu2+\Big(7+\frac{5\pi^2}{12}\Big)\kappa(c-2\kappa^2)-\Big(1+\frac{\pi^2}{12}\Big)(d-6\kappa^3)+\Delta_4+O(h^5),\\
+\Delta_4={}&\Big(136+\tfrac{14\pi^2}{3}-30\zeta(3)\Big)\kappa^4-\Big(\tfrac{428}{3}+\tfrac{16\pi^2}{3}-\tfrac{115}{3}\zeta(3)\Big)\kappa^2c+\tfrac{68+2\pi^2-22\zeta(3)}{3}\,\kappa d\nonumber\\
+&+\Big(\tfrac{34}{3}+\tfrac{\pi^2}{2}-\tfrac{14}{3}\zeta(3)\Big)c^2-\tfrac23\big(2-\zeta(3)\big)e .
+\end{align}
+\end{theorem}
+\noindent The proof is in the Appendix. For $E=\eps t^p$, with $h=1/(pE_f)$,
+\begin{align}
+\frac{\chi}{\pi}={}&\frac14+\frac\nu2-\frac{(p-1)(2p+\pi^2/6)}{p^2E_f^3}\nonumber\\
+&-\frac{p-1}{6p^3E_f^4}\Big[(18p^2+12p-6)\zeta(3)-156p^2+108p-\pi^2(3p^2+5p-8)\Big]+O(E_f^{-5}).
+\end{align}
+Figure~\ref{fig:one}a confirms the orders of the error.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.93\textwidth]{paper2_fig1_orders_and_waist.png}
+\caption{(a) Error of the phase cut at each order, $p=\frac12$; dashed guides have slopes $-3$, $-4$, $-5$. (b) A quantum ground state released by a dying trap. Scaled by its own $T$, each case joins the free-expansion curve $1+\tau^2$ after freeze-out.}
+\label{fig:one}
+\end{figure}
+
+\subsection{Every order}
+The logarithmic derivative $w=\sum h^nw_n$ on the rotated path $\tau=\sigma-\ii\pi$ obeys a linear first-order equation at each order~\cite{P1},
+\begin{equation}
+w_n'+2w_0w_n=q_n-\sum_{0<j<n}w_jw_{n-j},\qquad w_0=\frac y2\frac{K_1(y)}{K_0(y)},\quad y=z_fe^{-\sigma/2}.
+\end{equation}
+It gives every coefficient of $\chi/\pi=\sum c_n(p)h^n$. We computed 34 orders for $p=\frac12,\frac32,2,3$. At fifth order the symmetry leaves the coefficient of $cd$ free. An integer-relation search identifies it as
+\begin{equation}
+\frac{23440+1160\pi^2-3200\,\zeta(3)+133\pi^4}{240}.
+\end{equation}
+Two values of $p$ fix the unknowns, and the other two then agree to about $10^{-38}$.
+
+\section{Divergence and resummation}
+\subsection{What the divergence says}
+The coefficients grow like $n!\,(2p)^n$ up to powers of $n$. The Borel transform $\sum c_n\zeta^n/n!$ has singularities at $\zeta=\pm1/(2p)$ for $p=\frac32,2,3$ and at $+1/(2p)$ for $p=\frac12$. The one on the positive axis makes the Borel sum ambiguous by terms of size
+\begin{equation}
+e^{-1/(2ph)}=e^{-E_f/2}\sim\delta:=\eps^{1/p}
+\end{equation}
+up to powers of $E_f$. Something physical of that size must compensate. It is the next WKB correction to the phase, which contains $\int E'^2e^{E/2}\dd t$. Evaluated on a rotated path, its constant part is
+\begin{equation}
+-\frac p8\,2^{-1/p}\,\Gamma\!\Big(2-\frac1p\Big)e^{\pm\ii\pi/p}\,\delta .
+\label{eq:const}
+\end{equation}
+The full phase is real, so the imaginary part of \eqref{eq:const} must cancel that of the one-sided Borel sum $\mathcal S_\pm$. This predicts
+\begin{equation}
+\boxed{\;\big|\Im\mathcal S_\pm[\chi]\big|\simeq\frac{\pi p}{8}\,2^{-1/p}\,\frac{\delta}{|\Gamma(\frac1p-1)|}\;}
+\label{eq:im}
+\end{equation}
+It contains nothing adjustable. Figure~\ref{fig:borel}b shows the test. At $\delta=5\times10^{-4}$ the relative differences are $2\times10^{-8}$, $5\times10^{-6}$, $3\times10^{-5}$ and $4\times10^{-5}$ for $p=\frac12,\frac32,2,3$. At $p=1$ the right side vanishes, as it must, since the series terminates. This is resurgence: the logarithmic series encodes the power corrections it seems to omit.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.93\textwidth]{fig6_resummation.png}
+\caption{(a) Error in the phase at the fifth threshold of the Gaussian well. The best partial sum stops at $4\times10^{-3}$; the Borel sum improves to about $6\times10^{-6}$. (b) Imaginary part of the one-sided Borel sum against $\delta=\eps^{1/p}$. Lines: Eq.~\eqref{eq:im}, no fit.}
+\label{fig:borel}
+\end{figure}
+
+\subsection{The resummed formula}
+For a solution with $x(0)=0$, zero final velocity requires
+\begin{equation}
+\Phi_\infty-\frac p8\,2^{-1/p}\Gamma\!\Big(2-\frac1p\Big)\cos\frac\pi p\,\delta-\frac{\Gamma(p+1)}{2^{p+2}}\sin\frac{\pi p}{2}\,\delta^p+\dots=\pi\Big(m+\frac12\Big)+\Re\mathcal S[\chi].
+\label{eq:full}
+\end{equation}
+The first correction is the real part of \eqref{eq:const}; the second comes from the non-smooth start $t^p$. For $p=2$ both vanish, and so do all later WKB constants of this type, because rotating $t\to\ii u$ makes them imaginary. We conjecture that for the Gaussian law the resummed series alone is exact. Our tests support this to about $10^{-6}$.
+
+\section{The same problem elsewhere}
+\subsection{Bound states of short-range wells}
+At zero energy the radial equation is $u''+k(r)u=0$, with $k$ the depth of the attraction. This is the aging spring, with distance as time. Zero drift velocity is the appearance of a new bound state, the number of zeros is the number of bound states, and the zero of the final straight line is the scattering length. $T_r$ and $T_i$ are the mean scattering length and threshold length of the tail, quantities introduced for power-law tails in Refs.~\cite{GF,FT}. Cheng and Wu already noted the link between the case $p=1$ and the exponential potential of quantum mechanics, as quoted in Ref.~\cite{KT}. What is added here is the running phase for tails $e^{-r^p}$. The well $-Ue^{-r^p}$ gains its $(m+1)$th $s$-wave state when Eq.~\eqref{eq:full} holds with $\Phi_\infty=\sqrt U\,2^{1/p}\Gamma(1+\frac1p)$ and $\delta=U^{-1/2}$. Relative errors in $U$:
+\begin{center}\small
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$p$ & & $m=0$ & 1 & 2 & 4 & 6 \\ \midrule
+2 & exact $U$ & 2.6840 & 17.7957 & 45.5735 & 138.948 & 282.672 \\
+ & constant phase, $\chi=\frac\pi4$ & $3\times10^{-1}$ & $8\times10^{-2}$ & $4\times10^{-2}$ & $2\times10^{-2}$ & $1\times10^{-2}$ \\
+ & running phase, $\frac\pi4+\frac{\pi\nu}{2}$ & $5\times10^{-3}$ & $7\times10^{-3}$ & $4\times10^{-3}$ & $2\times10^{-3}$ & $1\times10^{-3}$ \\
+ & resummed & $5\times10^{-3}$ & $3\times10^{-4}$ & $3\times10^{-5}$ & $3\times10^{-6}$ & $2\times10^{-6}$ \\ \midrule
+$\frac32$ & running phase & $2\times10^{-3}$ & $6\times10^{-3}$ & $3\times10^{-3}$ & $2\times10^{-3}$ & $9\times10^{-4}$ \\
+ & resummed & $8\times10^{-3}$ & $3\times10^{-4}$ & $5\times10^{-5}$ & $4\times10^{-6}$ & $7\times10^{-7}$ \\ \midrule
+3 & running phase & $1\times10^{-2}$ & $2\times10^{-3}$ & $2\times10^{-3}$ & $2\times10^{-3}$ & $1\times10^{-3}$ \\
+ & resummed & $4\times10^{-2}$ & $1\times10^{-3}$ & $2\times10^{-4}$ & $2\times10^{-6}$ & $5\times10^{-6}$ \\ \bottomrule
+\end{tabular}
+\end{center}
+The one-line running phase is the practical result. It gave the correct number of bound states in 71 of 72 random wells.
+
+\subsection{Released quantum states and beams}
+In a harmonic trap whose stiffness dies away, the ground state has width $\propto|f|$. By Proposition~\ref{prop:T} it ends up expanding like a free packet from a virtual focus at time $T_r$ with Rayleigh time $T_i$, and $\langle p^2\rangle=\hbar m/(2T_i)$. Equation~\eqref{eq:cov} is then the ABCD law of Gaussian beams~\cite{KL}. Figure~\ref{fig:one}b shows the collapse onto free expansion.
+
+\subsection{Frozen perturbations in cosmology}
+A mode obeying $R''+2(z'/z)R'+k^2R=0$ in conformal time $\eta$ becomes a spring, $R_{\hat t\hat t}+k^2z^4R=0$, in terms of $\hat t=\int\dd\eta/z^2$. The map $\hat t\to-1/\hat t$, which is Wands duality~\cite{Wands}, turns de Sitter expansion into the power-law aging spring $k\propto t^{-8/3}$, with $\nu=\frac32$. The frozen amplitude becomes the drift velocity. Our read-off rule then recovers two known constants of the slow-roll expansion, $\alpha=2-\gamma-\ln2$ and the $\pi^2/12$ in the coefficient of the second-order parameter $\delta_2$~\cite{SG}. This is a check on the method, not a new result: for $\nu\ne0$ projective maps mix in only a decaying solution.
+
+\section{Open problems}
+\begin{enumerate}\itemsep2pt
+\item Prove Eq.~\eqref{eq:im} and the exactness conjecture for $p=2$ by exact WKB. The reflection symmetry of $e^{-t^2}$ suggests a short argument.
+\item Explain the second Borel singularity at $-1/(2p)$. We tried an elementary redefinition of $t_f$, which does not remove it.
+\item Find what fixes the fifth-order constant. Is there a further symmetry?
+\item Find a closed form that improves on $\frac\pi4+\frac{\pi\nu}{2}$ for shallow wells. Matching $\kappa$ and $c$ to the solvable projective family sums infinitely many terms but does no better.
+\item Apply the running phase to realistic interatomic potentials with exponential-type tails.
+\end{enumerate}
+
+\appendix
+\section{Proof of Theorem \ref{th:four}}
+Existence of the expansion, with universal polynomial coefficients, is Theorem~1 of Ref.~\cite{P1} and the remark after its proof; it applies to $T$ as well, since $1/w=\tau-T$ up to exponentially small terms at late times. Equation~\eqref{eq:lin} is derived there. Write $\chi_n$ and $T_n$ for the terms of order $n$, with $T_0=-2-\ii\pi$ and $\chi_0=\frac\pi4$. Restore $E'$ by homogeneity ($\kappa=E''/E'^2$, etc., and $T\propto1/E'$). Let $\mathcal R=4\partial_{E'}$ and $\mathcal L=-\sum_{n\ge2}n(n-1)E^{(n-1)}\partial_{E^{(n)}}$. At $E'=1$, $\mathcal L$ lowers the order by one and $\mathcal R$ keeps it, so Eq.~\eqref{eq:gen} separates by order:
+\begin{equation}
+\mathcal L\chi_n+\mathcal R\chi_{n-1}=-\Im T_{n-1},\qquad \mathcal LT_n+\mathcal RT_{n-1}=\sum_{i+j=n-1}T_iT_j .
+\end{equation}
+These are linear equations for the unknown coefficients of $\chi_n$ and $T_n$. Add the power-law condition for $\chi_n$ and for $T_n$, where on $E=\eta^{-1}\ln(1+\eta\tau)$
+\begin{equation}
+T=\frac1\eta\left[e^{-\ii\pi\nu-2\nu(1+\gamma)}\,\frac{\Gamma(1-\nu)}{\Gamma(1+\nu)}-1\right],\qquad\nu=\frac{\eta}{1-2\eta},
+\end{equation}
+and the linear coefficients from \eqref{eq:lin}: the imaginary part for $\chi_n$ and, from $T_i=|V_+|^{-2}$, the real part for $\Im T_n$. Solving order by order, by computer algebra, gives:
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Order $n$ & 1 & 2 & 3 & 4 \\ \midrule
+Unknowns in $\chi_n$ & 1 & 2 & 3 & 5 \\
+Equations & 3 & 3 & 4 & 5 \\
+Solution & unique & unique & unique & unique \\ \bottomrule
+\end{tabular}
+\end{center}
+At third order $\Im T_3$, which is all that $\chi_4$ needs, is unique as well; one real number in $\Re T_3$ remains free but does not enter. The solution is the one stated. The term $4\kappa^4$ contained in $\nu/2$ has been separated from $\Delta_4$. \qed
+
+\paragraph{Independent checks.} The recursion of Sec.~2.2 gives $20.431318977$ for the coefficient of $\kappa d$; the theorem gives $20.431318978$. Direct integration at $p=\frac12,2,3$ leaves errors of fifth order.
+
+\begin{thebibliography}{9}
+\bibitem{P1} Companion paper, \emph{How an aging spring stops oscillating: a renormalization-group view} (draft, 2026).
+\bibitem{KT} E. V. Krisner and W. C. Troy, New insights into the behavior of the classic aging spring problem, Discrete Contin. Dyn. Syst. \textbf{46}, 331--347 (2026), \href{https://doi.org/10.3934/dcds.2025102}{doi:10.3934/dcds.2025102}.
+\bibitem{GF} G. F. Gribakin and V. V. Flambaum, Calculation of the scattering length in atomic collisions using the semiclassical approximation, Phys. Rev. A \textbf{48}, 546 (1993), \href{https://doi.org/10.1103/PhysRevA.48.546}{doi:10.1103/PhysRevA.48.546}.
+\bibitem{FT} H. Friedrich and J. Trost, Working with WKB waves far from the semiclassical limit, Phys. Rep. \textbf{397}, 359 (2004), \href{https://doi.org/10.1016/j.physrep.2004.04.001}{doi:10.1016/j.physrep.2004.04.001}.
+\bibitem{KL} H. Kogelnik and T. Li, Laser beams and resonators, Appl. Opt. \textbf{5}, 1550 (1966), \href{https://doi.org/10.1364/AO.5.001550}{doi:10.1364/AO.5.001550}.
+\bibitem{Wands} D. Wands, Duality invariance of cosmological perturbation spectra, Phys. Rev. D \textbf{60}, 023507 (1999), \href{https://doi.org/10.1103/PhysRevD.60.023507}{doi:10.1103/PhysRevD.60.023507}.
+\bibitem{SG} E. D. Stewart and J.-O. Gong, The density perturbation power spectrum to second-order corrections in the slow-roll expansion, Phys. Lett. B \textbf{510}, 1 (2001), \href{https://doi.org/10.1016/S0370-2693(01)00616-5}{doi:10.1016/S0370-2693(01)00616-5}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,microtype}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\epsilon}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{How an aging spring stops oscillating:\\ a renormalization-group view}
+\author{Prepared by Claude\thanks{Claude is an AI system made by Anthropic; the model was Claude Opus~5.6. This work was done on 24--25 December 2026 in one extended conversation with Babak Seradjeh, who brought Strogatz's challenge to Claude, supplied the published paper of Krisner and Troy, and chose which directions to pursue and how to present them. Claude did the derivations, proofs, computations, literature search and writing. Formulas were tested in Python by direct integration, high-precision arithmetic and computer algebra. These tests were also designed and run by Claude, so they are not an independent check. Neither Seradjeh nor anyone else has yet proofread the text or checked any of the results.}}
+\date{Draft of 25 December 2026}
+\begin{document}
+\maketitle
+
+\section*{Summary}
+\textbf{The question.} A mass on a spring whose stiffness decays, $x''+e^{-\eps t^p}x=0$ with $\eps\ll1$, oscillates for a long time, then stops and drifts away in a straight line. Krisner and Troy~\cite{KT} recently proved much about this motion for general $p>0$. Strogatz proposed studying it by renormalization in the style of Goldenfeld, asking for all relevant time scales and interesting transition behavior.
+
+\textbf{The answer.} The motion is a race between two rates, the frequency $\omega=e^{-\eps t^p/2}$ and the aging rate $\eps p t^{p-1}$. Their ratio $g$ is a \emph{relevant} coupling: it starts tiny, grows exponentially in $\eps t^p$, and when it reaches order one the oscillation freezes. Everything that distinguishes one $p$ from another sits in a second coupling, the curvature $\kappa$ of the aging law. It is \emph{marginally irrelevant}: it dies, but only like $1/\ln(1/\eps)$. So every aging spring freezes like the case $p=1$, which Cheng and Wu solved exactly~\cite{CW}, with logarithmic corrections that we compute. This gives, with nothing fitted, the freeze-out time, the final speed, the number of zeros, and the special values of $\eps$ for which the mass never escapes.
+
+\textbf{What it settles.} We prove a sharp cutoff: there is a time $t_+$ such that every unbounded solution crosses zero \emph{exactly once} after it. With this meaning of ``how long it oscillates'', slower aging does oscillate longer, as Krisner and Troy predicted. The cutoff theorem extends to general stiffness and to coupled springs, their two other questions.
+
+\textbf{Weaknesses the reader should know.}
+\begin{itemize}\itemsep2pt
+\item \emph{No independent check yet.} The results and proofs were produced by an AI system. No human has proofread or checked them. Theorem~\ref{th:freeze} is the longest and carries the most weight.
+\item \emph{Slow convergence.} For $p\neq1$ the expansion parameter is $1/\ln(1/\eps)$. The formulas are good for small $\eps$, but the constants in our error bounds are not explicit, and the velocity is $18\%$ off at $p=3$, $\eps=0.3$.
+\item \emph{How much is RG?} The equation is linear, so WKB theory plus matching to Bessel functions gives the leading result. The RG adds the organization: which effects matter, why $p=1$ is universal, and what the corrections must look like.
+\item \emph{Mixed rigor.} The mode-mixing, damping and nonlinear results are formal asymptotics checked numerically.
+\item \emph{Classical ingredients.} The threshold proofs use standard oscillation theory. We have not read Cheng and Wu's 1970 paper directly or searched the literature exhaustively, so novelty is not claimed.
+\end{itemize}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\textwidth]{paper1_fig1_life_and_flow.png}
+\caption{(a) The life of an aging spring, $p=2$, $\eps=10^{-3}$. The dashed curve is Eq.~\eqref{eq:uniform} up to $t_f$ and a straight line with the speed of Eq.~\eqref{eq:V} afterwards. (b) RG flow of Eq.~\eqref{eq:flow} for $\eps^{1/p}=10^{-4}$. Time runs upward. Whatever $p$ is, the flow is squeezed toward $\kappa=0$ before $g$ reaches order one.}
+\label{fig:life}
+\end{figure}
+
+\section{One flow, three stages}
+\subsection{The couplings}
+Write $E(t)=\eps t^p=\ln(1/k)$ and $\omega=e^{-E/2}$. Choose a reference time $t_0$ and measure time from it in units of $1/E'(t_0)$. The equation becomes
+\begin{equation}
+x_{\tau\tau}+\frac{1}{g^2}\,e^{-\left(\tau+\frac{\kappa}{2}\tau^2+\dots\right)}x=0,\qquad
+g=\frac{E'}{\omega},\qquad \kappa=\frac{E''}{E'^2}=\frac{p-1}{pE}.
+\label{eq:local}
+\end{equation}
+Moving the reference time is the renormalization step. The couplings then flow, with $E$ as the flow variable:
+\begin{equation}
+\boxed{\;\frac{\dd g}{\dd E}=\Big(\tfrac12+\kappa\Big)g,\qquad \frac{\dd\kappa}{\dd E}=-\frac{p}{p-1}\,\kappa^2\;}
+\label{eq:flow}
+\end{equation}
+($\kappa\equiv0$ for $p=1$). These are identities. They say three things. The non-adiabaticity $g$ is relevant, with exponent $\frac12$. The curvature $\kappa$ is marginally irrelevant, with the quadratic beta function familiar from logarithmic corrections in critical phenomena. And $\kappa=0$, the purely exponential spring, is the fixed point for every $p$.
+
+\subsection{Stage 1: dephasing}
+The usual starting point is perturbation theory about $\cos t$. For $p=1$ this is, up to a sign, the worked example of Chen, Goldenfeld and Oono~\cite{CGO}, an oscillator whose frequency drifts linearly. Removing the secular terms gives
+\begin{equation}
+\frac{\dd R}{\dd t}=\frac{E'}{4}R,\qquad \frac{\dd\theta}{\dd t}=-\frac{E}{2}\qquad\Rightarrow\qquad x\simeq R_0\,e^{\eps t^p/4}\cos\!\Big(t-\frac{\eps t^{p+1}}{2(p+1)}+\theta_0\Big).
+\end{equation}
+Working to order $n$ keeps $n$ corrections to the phase, and the result fails when the next one reaches order one. This produces a ladder of time scales,
+\begin{equation}
+t\sim\eps^{-n/(np+1)},\quad n=1,2,3,\dots\ \longrightarrow\ \eps^{-1/p}.
+\label{eq:ladder}
+\end{equation}
+For $p=1$ they are $\eps^{-1/2},\eps^{-2/3},\eps^{-3/4},\dots$, accumulating at $1/\eps$. The ladder is a property of the scheme, not of the motion: it comes from insisting on the frequency at $t=0$ as the reference.
+
+\subsection{Stage 2: adiabatic aging}
+Renormalizing about the \emph{current} frequency removes the whole ladder at once:
+\begin{equation}
+x\simeq\frac{C}{\sqrt{\omega}}\cos\big(\Phi_\infty-\Phi(t)+\varphi_0\big),\qquad \Phi(t)=\int_t^\infty\!\omega\,\dd t',\qquad \Phi_\infty=\Gamma\Big(1+\frac1p\Big)\Big(\frac2\eps\Big)^{1/p}.
+\label{eq:wkb}
+\end{equation}
+This is the WKB form. In RG language the action $C^2/2$ is the invariant and $\Phi(t)$ is the phase still to come. Since $\Phi_\infty$ is finite, the number of oscillations is finite.
+
+\subsection{Stage 3: freeze-out}
+When $g$ reaches order one the adiabatic form fails, and one must connect it to the final straight line. By then $\kappa$ is small, so the local problem \eqref{eq:local} is nearly $x_{\tau\tau}+g^{-2}e^{-\tau}x=0$, whose solutions are $J_0(\Phi)$ and $Y_0(\Phi)$. The remaining freedom is where to evaluate the couplings. The best choice, for which the leading errors cancel, is
+\begin{equation}
+\boxed{\;\Phi(t_f)=2e^{-1-\gamma}=0.4131\;}\qquad\Longleftrightarrow\qquad E_f+2\Big(1-\frac1p\Big)\ln E_f\simeq2\Big[1+\gamma-\ln\big(p\,\eps^{1/p}\big)\Big].
+\label{eq:tf}
+\end{equation}
+This defines the freeze-out time $t_f$, with $E_f=\eps t_f^p$, $\kappa_f=(p-1)/(pE_f)$ and $\lambda=E'(t_f)$.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Stage & Time scale & What decides it \\ \midrule
+Oscillation & $1$ & initial stiffness \\
+Dephasing & $\eps^{-n/(np+1)}$ & perturbation theory at fixed frequency fails \\
+Aging & $\eps^{-1/p}$ & $E\sim1$: stiffness and amplitude change \\
+Freeze-out & $t_f\simeq\big[\frac2\eps\ln\frac{1}{p\eps^{1/p}}\big]^{1/p}$, duration $1/\lambda$ & $g\sim1$ \\
+Drift & after $t_f$ & free motion at speed $V$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The transitions in $p$}
+\textbf{At $p=1$} the flow changes side: $\kappa<0$ for decelerating aging and $\kappa>0$ for accelerating aging, so all logarithmic corrections change sign. \textbf{At $p\,\eps^{1/p}\sim1$} the coupling $g$ is already of order one when aging begins. There is then no adiabatic stage: the spring dies within one oscillation, and the mass keeps whatever velocity it had. For fixed $\eps$ this happens when $p\ln p\gtrsim\ln(1/\eps)$. Figure~\ref{fig:cross} shows the crossover.
+
+\section{What freeze-out determines}
+\label{sec:results}
+Let $f$ be the complex solution that rotates purely in the adiabatic stage, $f\simeq\omega^{-1/2}e^{\ii\Phi}$. At late times it is a straight line, $f\to V_+(t-T)$. Set $\chi=\arg V_++\frac\pi2$ and $T_i=-\Im T=|V_+|^{-2}>0$. Appendix~\ref{app:A} makes $f$ precise and proves the following.
+
+\begin{theorem}[Freeze-out]\label{th:freeze}
+Fix $p>0$. As $\eps\to0$, $\chi$ and $\lambda T_i$ have asymptotic expansions in powers of $1/E_f$, with
+\begin{align}
+\chi&=\frac\pi4+\frac{\pi\nu}{2}-\frac{\pi(p-1)(2p+\pi^2/6)}{p^2E_f^3}+O(E_f^{-4}),\qquad \nu=-\frac{\kappa_f}{1+2\kappa_f},\label{eq:chi}\\
+\lambda T_i&=\pi\Big[1-\Big(\frac{\pi^2}{2}-2\Big)\kappa_f^2-\Big(2-\frac{\pi^2}{6}\Big)\frac{(p-1)(p-2)}{p^2E_f^2}+O(E_f^{-3})\Big].\label{eq:Ti}
+\end{align}
+\end{theorem}
+\noindent For $p=1$ the expansions stop at their first terms. The number $\nu$ is the order of the Bessel function that solves the power-law spring with the same $\kappa$. The consequences, for $x(0)=1$, $x'(0)=0$ and $\beta=\Phi_\infty-\chi$, are:
+\begin{align}
+\text{final velocity}\quad & V=-T_i^{-1/2}\sin\beta\simeq-\sqrt{\lambda/\pi}\,\sin\beta, \label{eq:V}\\
+\text{number of zeros}\quad & N=\lfloor\beta/\pi\rfloor+1, \label{eq:N}\\
+\text{bounded motion}\quad & \Phi_\infty(\eps_n)\simeq\Big(n+\frac14+\frac{\nu}{2}\Big)\pi, \label{eq:quant}\\
+\text{shape up to }t_f\quad & x\simeq\sqrt{\frac{\pi\Phi}{2\omega}}\,\big[\cos\beta\,J_\nu(\Phi)+\sin\beta\,Y_\nu(\Phi)\big]. \label{eq:uniform}
+\end{align}
+The neglected initial-phase and amplitude shifts are $O(\eps^{1/p})$ for $p\ge1$ and $O(\eps)$ for $p<1$. They come from the start of the motion and are exponentially small in $E_f$. Equation~\eqref{eq:quant} is a quantization rule: at these discrete $\eps_n$ the mass comes to rest at a finite distance, and the drift reverses sign as $\eps$ passes through them. The typical speed scales as $\eps^{1/(2p)}[\ln(1/\eps)]^{(p-1)/(2p)}$; the logarithm is absent only at $p=1$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.93\textwidth]{fig2_collapse.png}
+\caption{Universality. (a) The phase $\chi/\pi$ from direct integration, for seven values of $p$ and $\eps^{1/p}$ from $10^{-2}$ to $10^{-32}$, falls on $\frac14+\frac\nu2$. (b) Final velocities for five values of $p$ fall on $-\sin\beta$ when scaled by $\sqrt{\lambda/\pi}$. Nothing is fitted.}
+\label{fig:collapse}
+\end{figure}
+
+\paragraph{How well it works.} In 23 test cases with $N$ from 1 to 1019, Eq.~\eqref{eq:N} gave every zero count exactly. For the cases of Ref.~\cite{KT} with $\eps=0.05$ (our direct integration / formula):
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$p$ & cutoff $t_+$ & $V$ & zeros & last zero \\ \midrule
+$1/2$ & 144893 / 144898 & $-0.003501$ / $-0.003492$ & 1019 / 1019 & 207154 / 206810 \\
+$1$ & 112.456 / 112.456 & $-0.12604$ / $-0.12600$ & 13 / 13 & 153.99 / 154.13 \\
+$5/4$ & 29.034 / 29.026 & $0.22672$ / $0.22596$ & 6 / 6 & 44.157 / 44.355 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+Some of these values differ from those printed in Ref.~\cite{KT}. For $p=\frac54$ the final slope there is $-0.388614$. For $p=\frac12$ it is $-0.00315051$ in a figure caption and $-0.0035$ in the text, the last zero is $207156.22$, and the cutoff is $144700.0$. For $p=1$ the cutoff is given as $112.2$ to $112.4$, and the number of zeros as 12 in a caption and 13 in the text. We note the differences without resolving them.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.5\textwidth]{fig3_crossover.png}
+\caption{From slow freezing to a sudden quench: root-mean-square final velocity over the initial phase. The line is the large-$p$ limit $x_{\sigma\sigma}+\Lambda^2\exp(-e^\sigma)x=0$, $\Lambda=1/(p\eps^{1/p})$.}
+\label{fig:cross}
+\end{figure}
+
+\section{When must oscillation stop? Answers to Krisner and Troy}
+WKB theory shows oscillations dying out but gives no time by which they must be over. Krisner and Troy supplied one: a solution with a zero beyond $t^*$, where $\int_{t^*}^\infty k(s)(s-t^*)\,\dd s=1$, never turns back. They also constructed a bounded solution whose last zero lies below $t^*$, and their construction shows that zeros beyond that point lead to escape. The next theorem completes this picture and shortens the argument. It needs only a continuous $k>0$ with $\int^\infty tk\,\dd t<\infty$. Then there is a solution $B\to1$, $B'\to0$, unique up to a factor~\cite{Hartman}. Let $t_+$ be its last zero, assumed to exist.
+
+\begin{theorem}[Sharp cutoff]\label{th:sharp}
+Every solution not proportional to $B$ has exactly one zero in $(t_+,\infty)$. After it the solution is strictly monotonic, with $x'\to V\ne0$. If instead $x(\bar t)=0$ with $\bar t<t_+$, then $x$ turns back at least once after $\bar t$.
+\end{theorem}
+
+\begin{theorem}[Slower aging oscillates longer]\label{th:slower}
+For $k=e^{-\eps t^p}$ and $p_1<p_2$ at the same $\eps$: if $t_+(p_2)\ge1$, then $t_+(p_1)>t_+(p_2)$.
+\end{theorem}
+\noindent The condition holds for all small $\eps$. Some such reformulation is needed. For given initial data the last zero can lie anywhere beyond $t_+$, and it runs off to infinity as $\eps\to\eps_n$ from one side. With $x(0)=1$, $x'(0)=0$ and $\eps$ just below $\eps_2=0.0332157$, the last zero for $p=2$ is at $1.3\times10^6$, later than the $4.1\times10^5$ found for $p=\frac12$.
+
+Freeze-out theory locates both times: $\Phi(t_+)\to j_{0,1}=2.4048$ and $\Phi(t^*)\to2$ as $\eps\to0$, so
+\begin{equation}
+\lambda\,(t^*-t_+)\to2\ln(j_{0,1}/2)=0.369.
+\label{eq:gap}
+\end{equation}
+The Krisner--Troy criterion is therefore remarkably tight. It captures the full logarithm and misses the sharp cutoff only by a little over a third of the freeze-out width.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.34\textwidth}p{0.36\textwidth}p{0.22\textwidth}@{}}
+\toprule
+Raised in Ref.~\cite{KT} & Answer here & Status \\ \midrule
+A uniform estimate of when oscillation ends & $\Phi(t_+)\simeq j_{\nu,1}$, and Eq.~\eqref{eq:gap} & limit proved; $\nu$ correction formal \\
+Behavior on either side of the cutoff & Theorem~\ref{th:sharp} & proved \\
+Oscillation lasts longer for $p<1$ than $p>1$ & True for $t_+$; false for the last zero of a given solution & proved; numerical counterexample \\
+Q1: more general stiffness & Theorem~\ref{th:sharp}; Sec.~\ref{sec:laws} & proved; asymptotic \\
+Q2: systems of oscillators & Theorem~\ref{th:matrix}; Eq.~\eqref{eq:mix} & proved; asymptotic \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Generalizations: which coupling wins?}
+The flow picture says what to ask of any extension: which new couplings appear, and do they outgrow $g$ before freeze-out?
+
+\subsection{Other aging laws: a line of fixed points}
+\label{sec:laws}
+A power law $k\propto t^{-q}$ has constant $\kappa=-1/q$ and never flows. It is solved by Bessel functions of order $\nu=1/(q-2)$. The exponential spring is thus one end, $\nu=0$, of a \emph{line} of fixed points. Any law whose $\kappa$ is small at freeze-out ends near $\nu=0$; laws with slowly varying $q$ freeze at the local $\nu$.
+
+The other end is $q\to2$, $\nu\to\infty$. With $G=t^2k$ and $\ell=\ln t$, $x=\sqrt t\,y$ gives $y_{\ell\ell}+(G-\frac14)y=0$. If $G$ stays above $\frac14$ oscillation never ends, and for constant $G$ successive zeros have the fixed ratio $\exp(\pi/\sqrt{G-1/4})$: this is the classical inverse-square threshold. If $G$ sinks slowly through $\frac14$, the last zero is set by the first zero of the Airy function, and freeze-out is spread over decades in time.
+
+\subsection{Coupled springs}
+\begin{theorem}[Sharp cutoff for systems]\label{th:matrix}
+Let $x''+K(t)x=0$ in $\mathbb R^n$ with $K$ continuous, symmetric, positive semidefinite and $\int^\infty t\|K\|\dd t<\infty$; the $K(t)$ need not commute. Let $B$ be the matrix solution with $B\to I$, $B'\to0$, and $t_+$ the last time $\det B=0$, assumed to exist.
+\begin{enumerate}\itemsep0pt
+\item[(i)] If $x(\bar t)=0$, $\bar t>t_+$, $x\not\equiv0$, then $|x|$ increases strictly after $\bar t$ and $x'\to V\neq0$.
+\item[(ii)] For every $\bar t<t_+$ some nonzero solution with $x(\bar t)=0$ has $\frac{\dd}{\dd t}|x|^2\le0$ at a later time.
+\item[(iii)] If $K_1\ge K_2$ on $[t_+(K_2),\infty)$, then $t_+(K_1)\ge t_+(K_2)$.
+\end{enumerate}
+\end{theorem}
+\noindent In particular $t_+(K)$ lies between the cutoffs of the scalar springs $\lambda_{\min}(K)$ and $\lambda_{\max}(K)$.
+
+New physics appears when the normal modes rotate as the system ages. Take two modes with frequencies $a\omega$ and $b\omega$, $\omega\propto e^{-\lambda t/2}$, whose axes turn at a small constant rate $\dot\theta$. If only mode $a$ is excited, the final velocity along the $b$ axis of the frame $\theta=0$ is, to first order in $\dot\theta/\lambda$,
+\begin{equation}
+V_b=\theta(t_{ab})\,V_a-\operatorname{sgn}(a^2-b^2)\,\dot\theta\,X_a,\qquad \Phi(t_{ab})=\frac{2e^{-\gamma}a}{|a^2-b^2|},
+\label{eq:mix}
+\end{equation}
+where $X_a$ is the coefficient of the bounded part $J_0(a\Phi)$. The drift remembers the direction the axis had at $t_{ab}$. For nearly degenerate modes $t_{ab}$ is early: the frequency \emph{difference} freezes before the frequencies do. Sixteen simulations agree to about $1\%$ at $\dot\theta/\lambda=10^{-2}$ and $0.1\%$ at $10^{-3}$.
+
+\subsection{Damping and nonlinearity}
+With $J$ the action, $x^2\sim2J/\omega$ grows as the spring weakens, so each effect has a growth exponent in $E$:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Effect & Coupling & Exponent & Outcome \\ \midrule
+Aging & $E'/\omega$ & $1/2$ & freeze-out \\
+Damping, $2\gamma x'$ & $\gamma/\omega$ & $1/2$ & tie: a fixed line \\
+Cubic term that ages too, $k(x+\alpha x^3)$ & $\alpha J/\omega$ & $1/2$ & tie: new classes if $\alpha J\gtrsim\lambda$ \\
+Cubic term that does not age, $kx+\alpha x^3$ & $\alpha J/\omega^3$ & $3/2$ & always wins: no free drift \\ \bottomrule
+\end{tabular}
+\end{center}
+\emph{Damping} moves the exponential spring along the same line of fixed points, to $\nu=2\gamma/\lambda$. The drift is replaced by a finite rest position. \emph{A purely nonlinear force} $e^{-E}x^{2m-1}$ freezes in its own class: scaling gives $V=\sqrt{\lambda J}\,v_m(\varphi)$, with a universal profile whose rms value is $1/\sqrt\pi=0.564$ for $m=1$ and $0.478$, $0.423$, $0.353$ for forces $x^3$, $x^5$, $x^9$. The speed always scales as $\sqrt{\lambda J}$; only the profile changes. \emph{A softening spring} that ages can lose its barrier before it freezes, and the mass then escapes.
+
+\section{Beyond freeze-out: the companion paper}
+Two observations point further. First, the late motion of all solutions is contained in the single complex number $T$ and one angle, and projective maps $t\to t/(1+st)$ act on $T$ by M\"obius transformations. This symmetry fixes higher coefficients of Theorem~\ref{th:freeze} without further integrals. Second, the series in $1/E_f$ diverges, and the terms of order $\eps^{1/p}$ that we set aside are exactly what its Borel sum needs to be unambiguous. The logarithmic and power corrections are two parts of one answer. The companion paper~\cite{P2} develops both points, and shows that the same problem governs the number of bound states in a short-range potential well.
+
+\section{Open problems}
+\begin{enumerate}\itemsep2pt
+\item Explicit, uniform error bounds in Theorem~\ref{th:freeze}, including the regime $p\,\eps^{1/p}\sim1$.
+\item One formula covering the whole line of fixed points when $\kappa$ and $\nu$ both vary.
+\item Coupled springs whose modes rotate as fast as they age, where Eq.~\eqref{eq:mix} fails.
+\item A theory of escape from the softening spring, whose timing depends on phase near the separatrix.
+\item Noise. For the exponential spring, white noise of strength $D$ gives a drift variance that grows like $D(t-T_r)$ with $T_r=\Re T$, as if a free particle were released at $T_r$. The general case is open.
+\end{enumerate}
+
+\appendix
+\section{Proof of Theorem \ref{th:freeze}}
+\label{app:A}
+\paragraph{Setting.} Let $h=1/(pE_f)$ and $\tau=\lambda(t-t_f)$. Since $\lambda t_f=pE_f=1/h$, $t=t_f(1+h\tau)$ and
+\begin{equation}
+x_{\tau\tau}+\Lambda^2e^{-\phi}x=0,\qquad \phi(\tau;h)=\frac{(1+h\tau)^p-1}{ph}=\tau+\tfrac{p-1}{2}h\tau^2+\dots,\qquad \omega=\Lambda e^{-\phi/2},
+\label{eq:A1}
+\end{equation}
+where now $\Phi=\int_\tau^\infty\omega\,\dd\tau'$ and $\Lambda(h)$ is fixed by $\Phi(0)=z_f:=2e^{-1-\gamma}$. By Watson's lemma $\Lambda$ has an asymptotic series in $h$ with $\Lambda(0)=z_f/2$. Fix the solution $f$ by exact WKB data, $f=\omega^{-1/2}e^{\ii\Phi}$ and $f'=(\omega^{-1/2}e^{\ii\Phi})'$, at $\tau_*=-h^{-1/2}$. The standard WKB error bound shows that moving this point earlier changes $f$ by a relative amount $O(e^{-ch^{-1/2}})$, apart from the effects of the initial instant listed after Eq.~\eqref{eq:uniform}. We write ``negligible'' for quantities smaller than every power of $h$. Let $S=h^{-1/4}$; $c,C$ are positive constants depending on $p$ and $N$.
+
+\paragraph{Step 1: rotation.} $\phi$ is analytic for $|h\tau|<1$ and, for $|\tau|\le2h^{-1/2}$, $\phi'=(1+h\tau)^{p-1}=1+O(h^{1/2})$. Consider the path $\Gamma$ that descends from $\tau_*$ to $\tau_*-2\ii$, runs with constant small slope to $-S-\ii\pi$, and continues along $L:\ \tau=\sigma-\ii\pi$, $\sigma\ge-S$. Since $\arg\omega=-\frac12\Im\phi$, we have $\arg\omega=\frac12\beta(1+O(h^{1/2}))$ at depth $\Im\tau=-\beta$. On the first segment $\Re\omega>0$, so $\Im\Phi$ increases as we descend, from $0$. On the second, $\arg\omega\in[\frac34,\frac74]$ while the slope is $O(h^{1/2})$, so $\Im\Phi$ decreases toward $-S-\ii\pi$, and it keeps decreasing along $L$. Let $R$ be the solution with WKB data at $\tau_*-2\ii$. In both directions from that point $|e^{\ii\Phi}|$ is nondecreasing, so the Liouville--Green theorem~\cite{Olver} gives
+\begin{equation}
+R=\omega^{-1/2}e^{\ii\Phi}(1+\eta),\qquad |\eta|,\ |\eta'/\omega|\le e^{\mathcal V}-1,\qquad \mathcal V\le C\int\Big|\frac{m}{\omega}\Big||\dd\tau|,\quad m=\frac{\phi''}{4}+\frac{\phi'^2}{16}.
+\end{equation}
+On these pieces $|\omega|\ge ce^{cS}$, so $\mathcal V$ is negligible. Hence $R=f$ up to negligible multiples of $f$ and $\bar f$, and we may compute $V_+=\lim R'$ along $L$.
+
+\paragraph{Step 2: a Riccati equation on $L$.} On $L$ put $q=-\Lambda^2e^{-\phi(\sigma-\ii\pi)}$, so $R_{\sigma\sigma}=qR$, and $w=R'/R$, so $w'+w^2=q$. At $h=0$, $q=\frac{y^2}{4}$ with $y=z_fe^{-\sigma/2}$, and $R$ is proportional to $K_0(y)$. Thus
+\begin{equation}
+w_0=\frac{y}{2}\frac{K_1(y)}{K_0(y)}>0,\qquad w_0\sim\tfrac12y\ (\sigma\to-\infty),\qquad w_0=\frac{1}{\sigma+c_0}+O(e^{-c\sigma})\ (\sigma\to\infty).
+\end{equation}
+For $\sigma\le0$ separate the WKB part: $w=\ell+u$ with $\ell=-\ii\omega+\frac14\phi'$. A direct computation gives
+\begin{equation}
+u'+2\ell u+u^2=-m .
+\label{eq:u}
+\end{equation}
+The gain is that $\ell$, which is exponentially large, is known exactly, while $m$ is bounded.
+
+\paragraph{Step 3: formal expansion.} Expanding in $h$ at fixed $\sigma$ gives $u=\sum h^nu_n$ on $\sigma\le0$ and $w=\sum h^nw_n$ on $\sigma\ge0$, where for $n\ge1$
+\begin{equation}
+u_n'+2w_0u_n=-m_n-2\sum_{j\ge1}\ell_ju_{n-j}-\sum_{0<j<n}u_ju_{n-j},\qquad
+w_n'+2w_0w_n=q_n-\sum_{0<j<n}w_jw_{n-j}.
+\label{eq:rec}
+\end{equation}
+Here $m_n$ is a polynomial, $\ell_n=e^{-\sigma/2}\times$polynomial, up to a polynomial, and $q_n=e^{-\sigma}\times$polynomial, all of degree at most $2n$. The homogeneous solution is $K_0(y)^{-2}$. Integrating from $-\infty$ and using $w_0\ge ce^{-\sigma/2}$ for $\sigma\le0$ and $K_0\sim\frac12(\sigma+c_0)$ for $\sigma\ge0$, induction on $n$ gives
+\begin{equation}
+|u_n|\le C(1+|\sigma|)^{2n+1}e^{\sigma/2}\ (\sigma\le0),\qquad |w_n|\le C(1+\sigma)^{-2}\ (\sigma\ge0).
+\label{eq:bounds}
+\end{equation}
+In the second bound the products are $O((1+\sigma)^{-4})$, which is integrable against $K_0^2$.
+
+\paragraph{Step 4: remainders.} Let $U_N,W_N$ be the sums up to $h^{N-1}$. For $|\sigma|\le S$ Taylor's theorem applies because $h\sigma^2\le h^{1/2}$. On $[-S,0]$ the difference $v=u-U_N$ satisfies $v'+2(\ell+U_N)v+v^2=\rho$ with $|\rho|\le Ch^N(1+|\sigma|)^{2N+2}$. By Step 1 both $u(-S)$ and $U_N(-S)$ are negligible. Since $\Re(\ell+U_N)\ge ce^{-\sigma/2}$ for $\sigma\le-\sigma_1$ and is close to $w_0>0$ on $[-\sigma_1,0]$, integrating and absorbing $v^2$ by continuity gives $|v|\le Ch^N(1+|\sigma|)^{2N+2}e^{\sigma/2}$ plus negligible terms. So $v(0)=O(h^N)$ and $\int_{-S}^0|v|=O(h^N)$. On $[0,S]$, $v=w-W_N$ satisfies $v'+2W_Nv+v^2=\rho$ with $|\rho|\le Ch^N(1+\sigma)^{-4}$, because only products $w_jw_k$ with $j,k\ge1$ and exponentially decaying terms are left over. As $W_N=w_0+O(h(1+\sigma)^{-2})$, the homogeneous factor is bounded by $C(1+\sigma')^2/(1+\sigma)^2$, and $|v|\le Ch^N(1+\sigma)^{-2}$.
+
+\paragraph{Step 5: assembly.} For $\sigma\ge S$, $\Re\phi(\sigma-\ii\pi)\ge\frac12\phi(\sigma)-C$, and $\int_S^\infty(1+\sigma)^2|q|\,\dd\sigma$ is negligible for every $p>0$. So $V_+=R(S)w(S)$ up to a negligible factor. Since $\int\ell\,\dd\sigma=\ii\Phi-\frac12\ln\omega$ exactly and $\ln R(-S)=[\ii\Phi-\frac12\ln\omega](-S)$ up to negligible terms,
+\begin{equation}
+\ln V_+=\Big[\ii\Phi-\tfrac12\ln\omega\Big]_{\tau=-\ii\pi}+\int_{-S}^0u\,\dd\sigma+\Big[\int_0^Sw\,\dd\sigma+\ln w(S)\Big]
+\label{eq:lnV}
+\end{equation}
+up to negligible terms. The first bracket has an asymptotic series in $h$. By Step 4 the second term is $\sum_{n<N}h^n\int_{-\infty}^0u_n+O(h^N)$. The function $G(\sigma)=\int_0^\sigma w+\ln w$ obeys $G'=q/w$, so its formal coefficients converge exponentially fast as $\sigma\to\infty$, and replacing $w$ by $W_N$ costs $\int|v|+|v/W_N|=O(h^N)$. Hence $\ln V_+$ has an asymptotic expansion to all orders in $h$. Its imaginary part is $\chi-\frac\pi2$ and its real part is $-\frac12\ln(\lambda T_i)$, in units where $\lambda=1$. \qed
+
+\begin{remark}
+The proof uses only that $\phi=h^{-1}\mathcal G(h\tau;h)$ with $\mathcal G$ analytic near $0$, $\mathcal G=u+O(u^2)$, and that the tail integral in Step 5 is negligible. The coefficient of $h^n$ is then a universal polynomial in the Taylor coefficients of $\phi$, with $\kappa,c,d$ (the second, third and fourth derivatives of $\phi$ at $\tau=0$) counted as orders 1, 2, 3.
+\end{remark}
+
+\section{The coefficients in Theorem \ref{th:freeze}}
+By the remark, $\chi/\pi=\frac14+a_0\kappa+(b_1\kappa^2+b_2c)+(a_1\kappa^3+a_2\kappa c+a_3d)+O(h^4)$ and similarly for $\ln|V_+|^2$. The numbers are fixed by exact information.
+
+\paragraph{Power laws.} For $\phi=\eta^{-1}\ln(1+\eta\tau)$ the solution is a Bessel function of order $\nu=\eta/(1-2\eta)$ and $\chi/\pi=\frac14+\frac\nu2$. Here $\kappa=-\eta$, $c=2\eta^2$, $d=-6\eta^3$.
+
+\paragraph{Linear response.} Perturb $\phi=\tau$ by $\delta\phi$. On $L$, variation of constants with $I_0$ and $K_0$, including the change in the WKB normalization, gives
+\begin{equation}
+\delta\ln V_+=-\int_0^\infty\Big[yI_0(y)K_0(y)-\tfrac12\Big]\delta\phi\,\dd y,\qquad \tau=-2\ln\frac{y}{z_f}-\ii\pi .
+\end{equation}
+The integral converges absolutely for polynomial $\delta\phi$. Its moments follow from
+\begin{equation}
+\int_0^\infty y^\eta\Big[yI_0K_0-\tfrac12\Big]\dd y=\frac{\Gamma(1+\frac\eta2)^2\,\Gamma(-\frac12-\frac\eta2)}{4\sqrt\pi\,\Gamma(-\frac\eta2)},\qquad -1<\Re\eta<1 .
+\end{equation}
+Expanding with the generating function $\delta\phi=e^{a\tau}$, $\eta=-2a$, the logarithm of $z_f$ cancels the linear term, which is why the choice \eqref{eq:tf} is best, and
+\begin{equation}
+\delta\ln V_+=\frac a2e^{-\ii\pi a}\Big[1+\Big(2+\frac{\pi^2}{3}\Big)a^2+O(a^3)\Big].
+\end{equation}
+The coefficients of $a^2,a^3,a^4$ belong to $\kappa,c,d$. The imaginary parts give $a_0=-\frac12$, $b_2=0$, $a_3=-(1+\frac{\pi^2}{12})$. The real parts give no $\kappa$ term and $+(1-\frac{\pi^2}{12})c$ in $\ln|V_+|$.
+
+\paragraph{Projective maps.} If $f$ solves the equation with stiffness $k$, then $(1+st)f(t/(1+st))$ solves it with stiffness $(1+st)^{-4}k(t/(1+st))$. Applied to $\phi=\tau$, for which $T=-2-\ii\pi$, this gives a spring with
+\begin{equation}
+\chi=\frac\pi4+\arctan\frac{\pi s}{1+2s},\qquad T_i=\frac{\pi}{(1+2s)^2+\pi^2s^2},
+\end{equation}
+up to terms exponentially small in $1/s$. In units $E'=1$ it has $\kappa=-2s+12s^2-64s^3$, $c=6s^2-64s^3$, $d=-24s^3$, up to higher orders.
+
+\paragraph{Solution.} At second order, power laws give $b_1=1$. At third order, power laws require $a_1+2a_2+6a_3=-2$, and the projective spring requires that the cubic term of $\chi/\pi$ be $4-\frac{\pi^2}{3}$. With $a_3$ known, the unique solution is $a_1=-(10+\frac{\pi^2}{3})$, $a_2=7+\frac{5\pi^2}{12}$. Inserting $\kappa=(p-1)h$, $c=(p-1)(p-2)h^2$, $d=(p-1)(p-2)(p-3)h^3$ gives Eq.~\eqref{eq:chi}. For $T_i$, $E'T_i/\pi=1-(4+\pi^2)s^2+\dots$ for the projective spring; with the coefficient of $c$ known this fixes that of $\kappa^2$ and gives Eq.~\eqref{eq:Ti}. \qed
+
+\paragraph{Limits \eqref{eq:gap}.} As $h\to0$, $B\to J_0(\Phi)$ uniformly on compact $\tau$-sets, by the Volterra equation $B=1-\int_\tau^\infty(\tau'-\tau)\Lambda^2e^{-\phi}B\,\dd\tau'$, so $\Phi(t_+)\to j_{0,1}$. The criterion for $t^*$ becomes $\Lambda^2e^{-\tau}=1$, that is $\Phi\to2$. Since $\Phi\to z_fe^{-\tau/2}$, Eq.~\eqref{eq:gap} follows.
+
+\section{Proofs of the cutoff theorems}
+\paragraph{Theorem \ref{th:sharp}.} Let $B>0$ on $(t_+,\infty)$. There $B''=-kB<0$ and $B'(\infty)=0$, so $B'>0$. The Wronskian $W=x'B-xB'$ is a nonzero constant; choose the sign of $x$ so that $W>0$. Then $(x/B)'=W/B^2>0$. At $t_+$, $W=-x(t_+)B'(t_+)$ gives $x(t_+)<0$, so $x/B\to-\infty$ as $t\downarrow t_+$. As $t\to\infty$, $x'\to W>0$ and $x/B\to+\infty$. So $x$ has exactly one zero in $(t_+,\infty)$. Beyond it $x>0$ and $x'=(W+xB')/B>0$. If also $x(\bar t)=0$ with $\bar t<t_+$, Rolle's theorem gives an extremum between $\bar t$ and the later zero. \qed
+
+\paragraph{Theorem \ref{th:slower}.} Let $T=t_+(p_2)\ge1$ and let $B_i$ be the bounded solutions, positive at late times. For $t>1$, $k_1>k_2$. Suppose $B_1>0$ on $(T,\infty)$. Then $w=B_1'B_2-B_1B_2'$ satisfies $w'=(k_2-k_1)B_1B_2<0$ and $w(\infty)=0$, so $w(T)>0$. But $w(T)=-B_1(T)B_2'(T)\le0$, a contradiction. \qed
+
+\paragraph{Theorem \ref{th:matrix}.} On $(t_+,\infty)$ let $S=B'B^{-1}$. It is symmetric, because $B^TB'-B'^TB$ is constant and vanishes at infinity. From $S'=-K-S^2$ and $S\to0$, $S=\int_t^\infty(K+S^2)\,\dd s\ge0$.
+
+\emph{(i)} If $x(\bar t)=0$, integrating by parts and completing the square,
+\begin{equation}
+x\cdot x'(t)=\int_{\bar t}^t(|x'|^2-x\cdot Kx)\,\dd s=x\cdot Sx\big|_t+\int_{\bar t}^t|x'-Sx|^2\dd s .
+\end{equation}
+This is positive, since $x'\equiv Sx$ would mean $x=Bc$ with $B(\bar t)c=0$, so $c=0$. If $V=0$, then $x$ is bounded, so $x=Bc$ and again $c=0$.
+
+\emph{(ii)} Suppose every nonzero solution with $x(\bar t)=0$ has $x\cdot x'>0$ on $(\bar t,\infty)$. Then the matrix solution $D$ with $D(\bar t)=0$, $D'(\bar t)=I$ is invertible there and $P=D'D^{-1}>0$ is symmetric. Take $c\ne0$ with $B(t_+)c=0$, and let $\zeta=0$ on $[\bar t,t_+]$, $\zeta=Bc$ beyond. Then $\int(|\zeta'|^2-\zeta\cdot K\zeta)=\lim\zeta\cdot\zeta'=0$, while completing the square with $P$ shows that the integral is at least $\int|\zeta'-P\zeta|^2$. So $\zeta'=P\zeta$, and $\zeta\equiv0$ because it vanishes on an interval, a contradiction.
+
+\emph{(iii)} If $t_+(K_1)<t_+(K_2)=T$, take $c\neq0$ with $B_2(T)c=0$ and $\zeta=B_2c$ on $[T,\infty)$. Its form with $K_2$ is $0$, so with $K_1$ it is $\le0$. Completing the square with $S_1\ge0$ on $[T,\infty)$ shows it is $\ge\int|\zeta'-S_1\zeta|^2$. So $\zeta\equiv0$, a contradiction. \qed
+
+\section{Derivation of the mixing law \eqref{eq:mix} (formal)}
+Set $\lambda=1$. For small $\theta$ the off-diagonal stiffness is $\theta(t)\,(a^2-b^2)\omega^2$. The Wronskian of $x_b$ with $B_b=J_0(b\Phi)$ gives
+\begin{equation}
+V_b=-\int\theta\,(a^2-b^2)\,\omega^2x_aB_b\,\dd t .
+\end{equation}
+With $z=\Phi$, $\omega^2\dd t=-\frac12z\,\dd z$ and $\theta$ linear in $\ln z$, so one needs the terms of order $1$ and $\eta$ in
+\begin{align}
+\int_0^\infty\!z^{1+\eta}J_0(az)J_0(bz)\,\dd z&=-\frac{\eta}{|a^2-b^2|}+\dots,\\
+\int_0^\infty\!z^{1+\eta}Y_0(az)J_0(bz)\,\dd z&=\frac{2}{\pi(a^2-b^2)}\Big[1+\eta\ln\frac{2e^{-\gamma}a}{|a^2-b^2|}+\dots\Big].
+\end{align}
+These follow by rotating the contour and using the known Mellin transforms of $K_0I_0$ and $K_0K_0$. The analytic continuation in $\eta$ encodes adiabatic following at early times. The first integral multiplies the bounded part of $x_a$ and the second its drift, which gives Eq.~\eqref{eq:mix}.
+
+\section{Numerical methods}
+Solutions were integrated with an eighth-order adaptive method at relative tolerance $10^{-10}$ to $10^{-12}$. The cases $p=1$ and $p=\frac54$ of Ref.~\cite{KT} were also integrated with an unrelated fixed-step symplectic method. The phase $\chi$ was read by integrating the bounded solution backward into the adiabatic region and comparing it with second-order WKB. The coefficients in Theorem~\ref{th:freeze} were confirmed by a high-precision solution of the recursion \eqref{eq:rec}, which reproduces $10+\pi^2/3$ to 23 digits.
+
+\begin{thebibliography}{9}
+\bibitem{KT} E. V. Krisner and W. C. Troy, New insights into the behavior of the classic aging spring problem, Discrete Contin. Dyn. Syst. \textbf{46}, 331--347 (2026), \href{https://doi.org/10.3934/dcds.2025102}{doi:10.3934/dcds.2025102}.
+\bibitem{CW} H. Cheng and T. T. Wu, An aging spring, Stud. Appl. Math. \textbf{49}, 183--185 (1970), \href{https://doi.org/10.1002/sapm1970492183}{doi:10.1002/sapm1970492183}. (The exact solution for $p=1$; cited here through Ref.~\cite{KT}.)
+\bibitem{CGO} L.-Y. Chen, N. Goldenfeld and Y. Oono, Renormalization group and singular perturbations: Multiple scales, boundary layers, and reductive perturbation theory, Phys. Rev. E \textbf{54}, 376--394 (1996), \href{https://doi.org/10.1103/PhysRevE.54.376}{doi:10.1103/PhysRevE.54.376}.
+\bibitem{Hartman} P. Hartman, \emph{Ordinary Differential Equations}, 2nd ed. (SIAM, Philadelphia, 2002), \href{https://doi.org/10.1137/1.9780898719222}{doi:10.1137/1.9780898719222}.
+\bibitem{Olver} F. W. J. Olver, \emph{Asymptotics and Special Functions} (A K Peters, 1997), \href{https://doi.org/10.1201/9781439864548}{doi:10.1201/9781439864548}.
+\bibitem{P2} Companion paper, \emph{The freeze-out phase to all orders: projective symmetry and Borel resummation} (draft, 2026).
+\end{thebibliography}
+\end{document}
